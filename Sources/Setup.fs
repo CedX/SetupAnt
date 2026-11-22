@@ -64,8 +64,8 @@ type Setup(release: Release) =
 
     let message = $"{startInfo.FileName} {startInfo.Arguments}"
     match Process.Start startInfo with
-    | null -> raise (ApplicationFailedException message)
-    | disposable ->
+    | Null -> raise (ApplicationFailedException message)
+    | NonNull disposable ->
       use startedProcess = disposable
       do! startedProcess.WaitForExitAsync()
       if startedProcess.ExitCode <> 0 then raise (ApplicationFailedException message)
