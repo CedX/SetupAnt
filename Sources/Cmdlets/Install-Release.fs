@@ -33,7 +33,7 @@ type InstallRelease() =
     match input with
     | Some release when Release.exists release.Version ->
       let installTask = Setup(release).Install this.OptionalTasks.IsPresent
-      this.WriteObject (installTask.GetAwaiter().GetResult())
+      this.WriteObject (Async.RunSynchronouslyImmediate installTask)
     | _ ->
       let ex = InvalidOperationException "No release matches the specified version constraint."
       this.WriteError (ErrorRecord(ex, "Setup.Install", ErrorCategory.ObjectNotFound, input))
